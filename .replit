@@ -1,0 +1,17 @@
+# Replit configuration for the Java Battlesnake server.
+#
+# Dev "Run": builds the fat jar, then serves it. Replit exposes the bound port
+# via the webview URL (that URL is what you paste into play.battlesnake.com).
+run = "mvn -q -Dmaven.test.skip=true clean package && java -jar target/royale-snake.jar"
+
+# System packages (JDK 17 + Maven) — see replit.nix.
+[nix]
+channel = "stable-24_05"
+
+# Production deployment (stable, always-on URL — best for a tournament).
+#   deploymentTarget "gce"      = Reserved VM, always on (no cold starts).
+#   deploymentTarget "cloudrun" = Autoscale, cheaper but scales to zero (cold starts).
+[deployment]
+build = ["sh", "-c", "mvn -q -Dmaven.test.skip=true clean package"]
+run = ["sh", "-c", "java -jar target/royale-snake.jar"]
+deploymentTarget = "gce"

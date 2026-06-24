@@ -1,0 +1,12 @@
+target/
+tools/
+*.zip
+*.tar.gz
+*.class
+*.log
+game.json
+games/
+.idea/
+*.iml
+.vscode/
+.DS_Store
